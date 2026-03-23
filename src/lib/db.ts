@@ -6,9 +6,11 @@ if (!MONGODB_URI) {
   throw new Error("Please define MONGODB_URI in .env.local");
 }
 
-// Prevent multiple connections in dev (Next.js hot reload)
 declare global {
-  var mongoose: { conn: typeof import("mongoose") | null; promise: Promise<typeof import("mongoose")> | null };
+  var mongoose: {
+    conn: typeof import("mongoose") | null;
+    promise: Promise<typeof import("mongoose")> | null;
+  };
 }
 
 let cached = global.mongoose;
@@ -26,5 +28,14 @@ export async function connectDB() {
   }
 
   cached.conn = await cached.promise;
+
+  // ── Register all models after connection ──────────────────────────────
+  // This guarantees schemas are registered regardless of which page
+  // imports what. Mongoose.model() is idempotent — safe to call repeatedly.
+  await import("@/models/User");
+  await import("@/models/Course");
+  await import("@/models/Enrollment");
+  // ─────────────────────────────────────────────────────────────────────
+
   return cached.conn;
 }

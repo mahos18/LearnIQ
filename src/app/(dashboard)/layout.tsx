@@ -10,15 +10,24 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!session) redirect("/login");
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <Sidebar role={session.user.role} />
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
-        <TopBar user={session.user} />
-        <main style={{ flex: 1, padding: "28px 28px", paddingBottom: "80px", overflowY: "auto", position: "relative", zIndex: 1 }}>
-          {children}
-        </main>
-      </div>
+  <div style={{ display: "flex", height: "100vh", overflow: "hidden" }}>
+    <Sidebar role={session.user.role} />
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+      <TopBar user={session.user} />
+      <main style={{ 
+        flex: 1, 
+        padding: "28px 28px", 
+        paddingBottom: "28px",  // no longer need 80px offset
+        overflowY: "auto", 
+        position: "relative", 
+        zIndex: 1 
+      }}>
+        {children}
+      </main>
+    </div>
+    <div className="md:hidden">
       <BottomNav role={session.user.role} />
     </div>
-  );
+  </div>
+);
 }

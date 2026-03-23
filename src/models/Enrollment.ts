@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document, Model, Types } from "mongoose";
+import "@/models/Course";
 
 // ─── Enrollment ───────────────────────────────────────────
 export interface IEnrollment extends Document {

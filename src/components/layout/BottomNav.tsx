@@ -22,9 +22,9 @@ export default function BottomNav({ role }: { role: string }) {
   const links = role === "instructor" ? instructorLinks : studentLinks;
 
   return (
-    <nav className="md:hidden" style={{
+    <nav className="fixed bottom-0 left-0 right-0 md:hidden z-50" style={{
       position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 50,
-      background: "var(--bg-card)", borderTop: "1px solid var(--border)",
+      background: "#03112a", borderTop: "1px solid var(--border)",
       display: "flex", alignItems: "center", padding: "8px 0",
     }}>
       {links.map(({ href, label, icon: Icon }) => {

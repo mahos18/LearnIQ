@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Enrollment } from "@/models/Enrollment";
-import { Course } from "@/models/Course";
+import { Course } from "@/models/Course"; 
 import DashboardClient from "./DashboardClient";
 
 export default async function StudentDashboardPage() {
